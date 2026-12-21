@@ -7,11 +7,34 @@ const imageTypes = new Set(['image/png','image/jpeg','image/webp','image/gif']);
 const maxImage = 5*1024*1024;
 const fields = 'id,title,category,tags,cover,status,published,updated';
 
+// Best-effort per-isolate throttling. Never trust client-provided IPs locally.
+const chatWindows=new Map();
+function limitChat(ip){
+ const now=Date.now();
+ let entry=chatWindows.get(ip);
+ if(!entry || now>=entry.until){
+  if(chatWindows.size>=4096){
+   for(const [key,value] of chatWindows)if(now>=value.until)chatWindows.delete(key);
+   if(chatWindows.size>=4096)return true;
+  }
+  entry={until:now+60000,count:0};
+  chatWindows.set(ip,entry);
+ }
+ return ++entry.count>10;
+}
+
 export async function route(req,env,authorize) {
  const {pathname:path,origin,searchParams}=new URL(req.url);
  const admin=path==='/admin'||path.startsWith('/admin/');
  const api=path.startsWith('/admin/api/');
  const read=req.method==='GET';
+ if(path==='/api/chat'){
+   if(req.headers.get('Origin')!==origin)return error('请求来源无效',403);
+   if(req.method==='POST' && limitChat(env.localPassword?'local':req.headers.get('CF-Connecting-IP')||'unknown')){
+     return Response.json({error:{message:'发送太快，请一分钟后再试。'}},{status:429,headers:{'Cache-Control':'no-store'}});
+   }
+   return chat.fetch(req,{API_KEY:env.API_KEY,MODEL:env.MODEL,API_BASE_URL:env.API_BASE_URL,ALLOWED_ORIGINS:origin});
+ }
  if(admin && !(await authorize(req))) return error('需要管理员身份，请通过 Cloudflare Access 登录。',403);
  if(admin){
    const denied=await passwordGate(req,env);

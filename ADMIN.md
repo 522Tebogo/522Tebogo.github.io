@@ -7,14 +7,14 @@
 1. 填标题、分类、标签，输入 Markdown 正文。图片限 PNG、JPEG、GIF 或 WebP，单张不超过 5 MB。上传后获得公开图片链接，草稿图片也一样。删除文章不会删除可能复用的图片。
 2. 点击「实时预览」检查排版。「保存草稿」仅自己可读。「发布文章」后刷新首页即可查看。已发布文章按 Ctrl + S 会直接更新线上内容。
 3. 侧栏可搜索后台文章、编辑、撤回或永久删除。旧站 9 篇 Hexo 静态文章仍由原文件维护。新文章经浏览器调用 API 渲染，不自动改写 sitemap 或 RSS。
-4. AI 摘要可选。配置环境变量 API_KEY、MODEL，API_BASE_URL 默认使用星驰中转站。确认后才会发送标题和正文前 7000 字。前台 AI 助手继续使用原 Worker。
+4. AI 摘要可选。配置环境变量 API_KEY、MODEL，API_BASE_URL 默认使用星驰中转站。确认后才会发送标题和正文前 7000 字。本地前台助手同样读取这些环境变量。可用 `node --env-file=.env server/local.mjs` 启动，切勿提交 .env。
 
 ## 当前线上站点（Cloudflare Pages）
 
 生产项目为 `522tebogo-github-io`，分支为 `main`。站点位于 [jakobetharp.cloud](https://jakobetharp.cloud/)，[写作台](https://jakobetharp.cloud/admin/) 由 Cloudflare Access 单邮箱策略和独立后台密码双重保护。请从自定义域访问后台。默认 pages.dev 域没有 Access 身份，管理请求会被拒绝。
 
 - Pages 生产环境绑定 `DB` 指向 D1 数据库 `uibo-blog`。包括 posts、admin_sessions、admin_limits、media_chunks 和 publication 索引。未开通 R2，上传的图片使用 D1 分块存储。若未来切换 R2，先迁移已有图片。
-- 生产环境加密变量为 `ACCESS_TEAM`、`ACCESS_AUD` 和 `ADMIN_PASSWORD`。变更密码后重新部署。可选 AI 摘要需要自行设置新的 `API_KEY` 和 `MODEL`，前台聊天沿用独立接口。
+- 生产环境加密变量为 `ACCESS_TEAM`、`ACCESS_AUD` 和 `ADMIN_PASSWORD`。变更密码后重新部署。前台聊天走同域 `POST /api/chat`，与后台 AI 摘要共用服务端变量 `API_KEY`、`MODEL` 和 `API_BASE_URL`。聊天按每个运行实例、每个 IP 每分钟 10 次限流，不能作为全局计费上限。
 - 本地部署使用 `npm ci`，然后 `npm run deploy:pages`。使用 Pages 控制台的绑定。独立 Workers 示例配置保存在 wrangler.toml.example。推送到 GitHub main 分支会触发 Pages 自动构建，构建命令为 `npm run build:pages`，输出目录为 `.site`。
 - 本地和线上数据分离。下方一次性迁移的 R2 图片步骤仅适用于启用 R2 的独立部署。
 
@@ -33,7 +33,7 @@
 routes = [{ pattern = "blog-test.example.com", custom_domain = true }]
 ```
 
-6. 部署后执行 `npx wrangler secret put ADMIN_PASSWORD`，按提示输入 12 至 128 个字符的后台密码。线上先通过 Access，再输入该密码。已有 D1 需重新执行第 2 步的建表语句以添加会话表。未配置密码时管理入口会拒绝访问。可选的 AI 摘要需要在 [vars] 中填入 MODEL，使用 `npx wrangler secret put API_KEY` 设置新密钥。不要把密钥写入仓库。测试域名若需使用原前台 AI 助手，需在原聊天 Worker 的 ALLOWED_ORIGINS 列表中加入该域名。
+6. 部署后执行 `npx wrangler secret put ADMIN_PASSWORD`，按提示输入 12 至 128 个字符的后台密码。线上先通过 Access，再输入该密码。已有 D1 需重新执行第 2 步的建表语句以添加会话表。未配置密码时管理入口会拒绝访问。可选的 AI 摘要需要在 [vars] 中填入 MODEL，使用 `npx wrangler secret put API_KEY` 设置新密钥。不要把密钥写入仓库。前台助手仅接受同域请求。
 7. 使用无痕窗口验证首页可读，/admin/ 要求登录，未经授权的 /admin/api/posts 不返回数据。登录后测试草稿、图片和发布，再决定是否切换正式域名。
 
 ## 一次性迁移本机文章
@@ -41,5 +41,3 @@ routes = [{ pattern = "blog-test.example.com", custom_domain = true }]
 本地与云端是独立数据库。在本机执行 `node server/export.mjs`。它在用户目录生成带时间戳的私有导出目录，包括草稿，切勿提交到仓库。若存在 upload.txt，在项目目录逐条执行其中的 R2 上传命令。若存在 posts.sql，执行 `npx wrangler d1 execute uibo-blog --remote --file="导出目录的完整路径/posts.sql"`。仅导入云端没有的文章 ID，已有文章不覆盖。迁移后在云端继续编辑，两端不会自动同步。
 
 参考 [Cloudflare Access JWT 验证](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)、[Workers 静态资源](https://developers.cloudflare.com/workers/static-assets/binding/)、[D1 API](https://developers.cloudflare.com/d1/worker-api/prepared-statements/)。
-
-

@@ -1,6 +1,4 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Keep the existing deployment address when replacing the Worker code.
-  const WORKER_URL = 'https://gemini-flash.l328059024.workers.dev/';
   const panel = document.querySelector('#chat-window');
   const toggle = document.querySelector('#chat-toggle-button');
   const input = document.querySelector('#chat-input');
@@ -39,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const answer = append('assistant', '正在思考…');
     const user = { role: 'user', content };
     try {
-      const response = await fetch(WORKER_URL, {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: [...history, user] }),
@@ -47,7 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const data = await response.json().catch(() => null);
       if (!response.ok || !data?.reply) {
-        answer.textContent = data?.error?.message || '助手暂时不可用，请检查 Worker 配置。';
+        answer.textContent = data?.error?.message || (response.status === 403
+          ? '当前站点无法访问助手，请从博客首页重新打开。'
+          : '助手暂时不可用，请稍后重试。');
         return;
       }
       answer.textContent = data.reply;
@@ -55,8 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
       while (history.length > 10 || history.reduce((n,m) => n + m.content.length, 0) > 20000) {
         history.splice(0, 2);
       }
-    } catch {
-      answer.textContent = '连接超时或失败，请检查网络和 Worker 地址。';
+    } catch (error) {
+      answer.textContent = error.name === 'TimeoutError'
+        ? '等待回复超时，请稍后重试。'
+        : '无法连接博客的聊天服务，请检查网络。';
     } finally {
       send.disabled = false;
       log.scrollTop = log.scrollHeight;

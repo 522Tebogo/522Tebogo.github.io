@@ -18,7 +18,7 @@ export default {
     const fail = (status, message) => Response.json({ error: { message } }, { status, headers });
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
     if (request.method !== 'POST') return fail(405, '请使用 POST 请求。');
-    if (!env.API_KEY?.trim() || !env.MODEL?.trim()) return fail(503, '请在 Worker 配置 API_KEY 和 MODEL。');
+    if (!env.API_KEY?.trim() || !env.MODEL?.trim()) return fail(503, '聊天服务尚未配置 API_KEY 和 MODEL。');
 
     const base = (env.API_BASE_URL || 'https://api.xingchiapi.com/v1').trim().replace(/\/+$/, '');
     if (!URL.canParse(base) || new URL(base).protocol !== 'https:') return fail(503, '请检查 API_BASE_URL。');

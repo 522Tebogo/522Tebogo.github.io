@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>写作台 · UIBO</title>
+<link rel="stylesheet" href="/admin/editor.css">
+<body>
+<header><a href="/" target="_blank" class="brand"><svg width="32" height="34" viewBox="0 0 16 17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#193750" d="M7 0h2v2h2v1h2v2h-1v3h2v2h-2v3h1v2h2v2H1v-2h2v-2h1v-3H2V8h2V5H3V3h2V2h2z"/><path fill="#fa593c" d="M6 3h4v1H6zM5 12h6v2H5z"/><path fill="#ffc441" d="M6 5h4v3H6z"/><path fill="white" d="M6 10h4v2H6zM5 14h6v1H5z"/></svg> <b>UIBO</b></a><span>写作台</span><a href="/" target="_blank">查看博客 ↗</a><form method="post" action="/admin/logout"><button>退出登录</button></form></header>
+<main>
+<aside>
+<button id="newPost" class="primary">＋ 写新文章</button>
+<input id="filter" type="search" placeholder="搜索文章标题" aria-label="搜索文章标题">
+<nav><button data-filter="all" class="active">全部</button><button data-filter="draft">草稿</button><button data-filter="published">已发布</button></nav>
+<div id="list"></div>
+<small>仅管理后台创建的文章。原有静态文章保留在博客中。</small>
+</aside>
+<section>
+<div class="bar"><span id="state">新文章</span><a id="view" target="_blank" hidden>查看 ↗</a><button id="remove" hidden>删除</button><button id="draft">保存草稿</button><button id="publish" class="primary">发布文章</button></div>
+<div id="notice" role="status"></div>
+<form id="editor" onsubmit="return false">
+<input id="title" aria-label="标题" placeholder="写下文章标题" maxlength="150">
+<div class="fields"><label>分类<input id="category" placeholder="例如 技术分享" maxlength="40" list="categories"></label><datalist id="categories"></datalist>
+<label>标签<input id="tags" placeholder="用逗号分隔" maxlength="200"></label>
+<label>封面地址<input id="cover" placeholder="https:// 或站内路径" maxlength="1000"></label>
+<button type="button" id="pickCover">上传封面</button></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<div class="tools"><button type="button" data-wrap="## ">H₂</button><button type="button" data-wrap="**"><b>B</b></button><button type="button" data-wrap="> ">引用</button><button type="button" data-wrap="code">代码</button><button type="button" id="pickImage">插图</button><button type="button" id="ai">AI 摘要</button>
+<button type="button" id="toggle" aria-pressed="false">实时预览</button></div>
+<div id="panes"><textarea id="content" maxlength="200000" aria-label="正文" placeholder="在这里开始写作，支持 Markdown…" spellcheck="false"></textarea>
+<article id="preview" hidden></article></div>
+</form>
+<footer><span id="count">0 字</span><span id="saveState">Ctrl + S 保存</span></footer>
+<dialog id="summary"><h3>AI 摘要</h3><p></p><button id="cancel">关闭</button> <button id="insert" class="primary">插入正文开头</button></dialog>
+</section>
+</main>
+<script src="/lib/marked.min.js"></script><script src="/lib/purify.min.js"></script><script src="/js/render.js"></script><script src="/admin/editor.js"></script>
+</body></html>

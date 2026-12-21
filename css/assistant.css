@@ -1,0 +1,30 @@
+#ai-widget {
+  position:fixed; right:18px; bottom:18px; z-index:1035;
+  color:var(--ink); font:15px/1.65 Arial,"Microsoft YaHei",sans-serif;
+}
+#ai-widget button {border:none;cursor:pointer;color:inherit;background:none}
+#ai-widget #chat-toggle-button {
+  width:46px;height:46px;border-radius:50%;font:bold 17px monospace;
+  background:var(--ink);color:var(--paper);
+}
+#ai-widget button:focus-visible {outline:2px solid var(--accent)}
+#chat-window {
+  position:absolute;right:0;bottom:58px;
+  width:min(375px,calc(100vw - 36px));height:min(510px,calc(100dvh - 96px));
+  background:var(--paper);border:2px solid var(--ink);border-radius:10px;
+  overflow:hidden;box-shadow:5px 5px 0 var(--ink);
+}
+#chat-window:not([hidden]) {display:flex;flex-direction:column}
+.chat-title,.chat-compose {display:flex;align-items:center;gap:10px;padding:12px 15px}
+.chat-title {background:#a8def8;color:#162f48;font-size:18px;border-bottom:2px solid #162f48}
+#close-chat-button {margin-left:auto;font:26px/1 Arial}
+#chat-messages {flex:1;overflow:auto;padding:16px;overscroll-behavior:contain}
+#chat-messages p {
+  white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;
+  background:var(--rule);width:fit-content;max-width:92%;padding:9px 13px;margin:0 0 14px;
+}
+#chat-messages .user {background:var(--ink);color:var(--paper);margin-left:auto}
+.chat-compose {border-top:1px solid var(--rule)}
+#chat-input {flex:1;min-width:0;color:inherit;background:transparent;border:0;font-size:16px}
+#ai-widget #send-button {background:var(--ink);color:var(--paper);border-radius:5px;padding:6px 14px}
+#send-button:disabled {opacity:.55;cursor:wait}

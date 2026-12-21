@@ -1,0 +1,24 @@
+name = "uibo-blog"
+main = "server/cloud.mjs"
+compatibility_date = "2025-11-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "./.site"
+binding = "ASSETS"
+run_worker_first = ["/admin", "/admin/*", "/api/*", "/media/*"]
+
+[vars]
+ACCESS_TEAM = "replace-with-team-name"
+ACCESS_AUD = "replace-with-access-application-aud"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "uibo-blog"
+database_id = "replace-with-d1-id"
+
+# Uncomment after creating the R2 bucket.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "uibo-images"

@@ -1,0 +1,19 @@
+{
+  "name": "uibo-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/local.mjs",
+    "build": "node server/build.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "build:pages": "node server/pages.mjs",
+    "deploy:pages": "node server/pages.mjs && wrangler pages deploy .site --project-name=522tebogo-github-io --branch=main --no-bundle"
+  },
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.50.0"
+  }
+}

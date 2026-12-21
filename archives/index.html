@@ -1,13 +1,13 @@
 
 
 <!DOCTYPE html>
-<html lang="en,default" data-default-color-scheme=auto>
+<html lang="zh-CN" data-default-color-scheme=auto>
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  
+  
 
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
 
   <meta name="generator" content="Hexo 7.3.0"></head>
 
@@ -43,7 +43,7 @@
   
   <title>Archives - UIBO博客</title>
 
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+  <link  rel="stylesheet" href="/lib/bootstrap.min.css" />
 
 
 
@@ -70,13 +70,13 @@
 
 
   
-<link rel="stylesheet" href="/css/scrollAnimation.css">
+
 <link rel="stylesheet" href="/css/mk.css">
 <link rel="stylesheet" href="/css/selection.css">
-<link rel="stylesheet" href="/css/indeximg-hover.css">
-<link rel="stylesheet" href="/css/glassbg.css">
-<link rel="stylesheet" href="/css/custom.css">
-<link rel="stylesheet" href="/css/gemini-chat.css">
+
+
+
+<link rel="stylesheet" href="/css/assistant.css"><link rel="stylesheet" href="/css/coast.css">
 
 
 
@@ -119,9 +119,9 @@
 <div class="header-inner" style="height: 60vh;">
   <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
   <div class="container">
-    <img  id="uniqueImg" alt="" src="/img/dog_logo.png" srcset="/img/loading.gif" lazyload>
+    
     <a class="navbar-brand" href="/">
-      <strong>UIBO博客</strong>
+      <svg width="32" height="34" viewBox="0 0 16 17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#193750" d="M7 0h2v2h2v1h2v2h-1v3h2v2h-2v3h1v2h2v2H1v-2h2v-2h1v-3H2V8h2V5H3V3h2V2h2z"/><path fill="#fa593c" d="M6 3h4v1H6zM5 12h6v2H5z"/><path fill="#ffc441" d="M6 5h4v3H6z"/><path fill="white" d="M6 10h4v2H6zM5 14h6v1H5z"/></svg><strong>UIBO</strong>
     </a>
 
     <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
@@ -151,7 +151,7 @@
           
           
             <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
+              <a class="nav-link" href="/archives/" aria-current="page" target="_self">
                 <i class="iconfont icon-archive-fill"></i>
                 <span>归档</span>
               </a>
@@ -205,14 +205,14 @@
 
   
 
-<div id="banner" class="banner" parallax=true
+<div id="banner" class="banner" parallax=false
      style="background: url('/img/mu.webp') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Archives"></span>
+            <span id="subtitle">文章归档</span>
           
         </div>
 
@@ -240,7 +240,7 @@
                 
 
 <div class="list-group">
-  <p class="h4">9 posts in total</p>
+  <p class="h4">共 9 篇文章</p>
   <hr>
   
   
@@ -329,7 +329,7 @@
   <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
+        <h4 class="modal-title w-100 font-weight-bold">搜索文章</h4>
         <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
           <span aria-hidden="true">&times;</span>
         </button>
@@ -337,7 +337,7 @@
       <div class="modal-body mx-3">
         <div class="md-form mb-5">
           <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
         </div>
         <div class="list-group" id="local-search-result"></div>
       </div>
@@ -366,38 +366,16 @@
 
   <!-- Scripts -->
   
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
+  
 
 
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/lib/jquery.min.js" ></script>
+<script  src="/lib/bootstrap.min.js" ></script>
 <script  src="/js/events.js" ></script>
 <script  src="/js/plugins.js" ></script>
 
 
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
+  
 
 
 
@@ -409,17 +387,18 @@
 
 
 
-  <script  src="/js/local-search.js" ></script>
+  <script src="/js/posts.js"></script>
+<script src="/js/local-search.js" ></script>
 
 
 
 
   
-<script src="/js/scrollAnimation.js"></script>
-<script src="/js/fireworks.js"></script>
-<script src="/js/flash.js"></script>
-<script src="/js/yinghua.js"></script>
-<script src="/js/gemini-chat.js"></script>
+
+
+
+
+<script src="/js/assistant.js"></script>
 
 
 
@@ -430,43 +409,27 @@
 
   
 
-  <div id="gemini-chat-widget">
-    <button id="chat-toggle-button" aria-label="Toggle Chat">
-        <span class="material-symbols-outlined">chat</span>
-    </button>
-
-<div id="chat-window" class="hidden" style="display: none;">
-        <div class="chat-header">
-<div id="gemini-header-logo"></div>
-            <h3>UIBO-Gemini-2.5-Flash-Lite</h3>
-            <button id="close-chat-button" aria-label="Close Chat">
-                <span class="material-symbols-outlined">close</span>
-            </button>
-        </div>
-        <div id="chat-messages">
-            <div class="message bot-message">
-                <div class="bot-avatar"></div>  
-                <p>Hello！I'm UIBO-Gemini-2.5-Flash-Lite，What can i do for you？(Bypassing Internet Censorship in China needed 🇨🇳)</p>
-            </div>
-        </div>
-        <div class="chat-input-area">
-            <div class="input-wrapper">
-                <input type="text" id="chat-input" placeholder="Ask Gemini" autocomplete="off">
-                <button id="send-button" aria-label="Send Message">
-                    <span class="material-symbols-outlined" style="margin-right: 5px;font-size: 15px;">send</span>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
+  <aside id="ai-widget" aria-label="AI 助手">
+    <button id="chat-toggle-button" aria-label="打开 AI 助手" aria-controls="chat-window" aria-expanded="false">•••</button>
+    <section id="chat-window" hidden aria-label="AI 助手">
+      <div class="chat-title"><svg width="32" height="34" viewBox="0 0 16 17" shape-rendering="crispEdges" aria-hidden="true"><path fill="#193750" d="M7 0h2v2h2v1h2v2h-1v3h2v2h-2v3h1v2h2v2H1v-2h2v-2h1v-3H2V8h2V5H3V3h2V2h2z"/><path fill="#fa593c" d="M6 3h4v1H6zM5 12h6v2H5z"/><path fill="#ffc441" d="M6 5h4v3H6z"/><path fill="white" d="M6 10h4v2H6zM5 14h6v1H5z"/></svg><strong>AI 助手</strong>
+        <button id="close-chat-button" aria-label="关闭">×</button>
+      </div>
+      <div id="chat-messages" role="log" aria-label="对话记录">
+        <p class="assistant">你好，我是 AI 助手。有什么想问的？</p>
+      </div>
+      <div class="chat-compose">
+        <input id="chat-input" placeholder="输入你的问题…" aria-label="输入你的问题" maxlength="4000" autocomplete="off">
+        <button id="send-button">发送</button>
+      </div>
+    </section>
+  </aside>
 
 
   <noscript>
     <div class="noscript-warning">Blog works best with JavaScript enabled</div>
   </noscript>
-  <canvas class="fireworks" style="position: fixed;left: 0;top: 0;z-index: 1; pointer-events: none;" ></canvas> 
-<script type="text/javascript" src="//cdn.bootcss.com/animejs/2.2.0/anime.min.js"></script> 
-<script type="text/javascript" src="/js/fireworks.js"></script>
+  
 
 <!-- hexo injector body_end start -->
     <script>
@@ -518,5 +481,5 @@
         }
       });
     </script>
-  <script src="/js/backgroundize.js"></script><!-- hexo injector body_end end --></body>
+  <!-- hexo injector body_end end --></body>
 </html>

@@ -1,0 +1,11 @@
+.site/
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+*.sqlite*
+wrangler.toml
+*.sqlite-*
+*.pem
+*.key
+jakobetharp-admin.txt

@@ -34,21 +34,24 @@ export default {
       return fail(400, '消息格式不正确或内容过长。');
     }
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 60000);
     try {
-      const upstream = await fetch(base + '/chat/completions', {
+      const upstream = await fetch(base + '/responses', {
         method: 'POST',
-        redirect: 'error',
+        redirect: 'manual',
         headers: {
           'Content-Type': 'application/json',
           Authorization: 'Bearer ' + env.API_KEY.trim()
         },
         body: JSON.stringify({
           model: env.MODEL.trim(),
-          messages: messages.map(({ role, content }) => ({ role, content })),
+          store: false,
+          input: messages.map(({ role, content }) => ({ role, content })),
           stream: false,
-          max_tokens: 1500
+          max_output_tokens: 1500
         }),
-        signal: AbortSignal.timeout(60000)
+        signal: controller.signal
       });
       if (!upstream.ok) {
         const errors = {
@@ -57,16 +60,43 @@ export default {
           402: '中转站余额不足。',
           403: '当前密钥无权访问该服务。',
           404: '请检查接口地址和模型名称。',
+          503: '中转站当前没有可用的模型通道，请检查模型配置。',
           429: '请求过于频繁或额度已用完。'
         };
-        return fail(upstream.status, errors[upstream.status] || '中转站暂时不可用。');
+        if (upstream.status < 400) return fail(424, '中转站要求重定向，请检查 API_BASE_URL。');
+        return fail(upstream.status >= 500 ? 424 : upstream.status,
+          errors[upstream.status] || '中转站暂时不可用（HTTP ' + upstream.status + '）。');
       }
-      const result = await upstream.json();
-      const reply = result?.choices?.[0]?.message?.content;
-      if (typeof reply !== 'string' || !reply.trim()) return fail(502, '中转站没有返回有效文本。');
+      const raw = await upstream.text();
+      const reply = readReply(raw);
+      if (typeof reply !== 'string' || !reply.trim()) return fail(424, '中转站没有返回有效文本。');
       return Response.json({ reply }, { headers });
     } catch (error) {
-      return error.name === 'TimeoutError' ? fail(504, '回复超时，请稍后重试。') : fail(502, '无法连接中转站或返回格式异常。');
+      if (controller.signal.aborted) return fail(408, '回复超时，请稍后重试。');
+      if (error.name === 'SyntaxError') return fail(424, '中转站返回的数据格式异常。');
+      return fail(424, '无法建立到中转站的连接。');
+    } finally {
+      clearTimeout(timer);
     }
   }
 };
+
+function outputText(result) {
+  return result?.output_text || result?.output?.flatMap(item => item.content || [])
+    .filter(part => part.type === 'output_text').map(part => part.text).join('') || '';
+}
+
+function readReply(raw) {
+  if (!/^(event|data):/m.test(raw)) return outputText(JSON.parse(raw));
+  let text = '';
+  for (const line of raw.split(/\r?\n/)) {
+    if (!line.startsWith('data:')) continue;
+    const value = line.slice(5).trim();
+    if (!value || value === '[DONE]') continue;
+    const event = JSON.parse(value);
+    if (event.type === 'response.output_text.delta') text += event.delta;
+    if (event.type === 'response.completed') return outputText(event.response) || text;
+    if (event.type === 'response.failed' || event.type === 'error') return '';
+  }
+  return text;
+}

@@ -37,7 +37,7 @@ export default {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 60000);
     try {
-      const upstream = await fetch(base + '/responses', {
+      const upstream = await fetch(base + '/chat/completions', {
         method: 'POST',
         redirect: 'manual',
         headers: {
@@ -46,14 +46,19 @@ export default {
         },
         body: JSON.stringify({
           model: env.MODEL.trim(),
-          store: false,
-          input: messages.map(({ role, content }) => ({ role, content })),
+          messages: messages.map(({ role, content }) => ({ role, content })),
           stream: false,
-          max_output_tokens: 1500
+          max_tokens: 1500
         }),
         signal: controller.signal
       });
       if (!upstream.ok) {
+        if (upstream.status === 400) {
+          const info = await upstream.json().catch(() => null);
+          if ((info?.error?.code || info?.code) === 'chat_completions_disabled') {
+            return fail(400, '当前中转站未启用 Chat Completions 接口。');
+          }
+        }
         const errors = {
           400: '请检查模型名称和请求参数。',
           401: '中转站密钥验证失败。',
@@ -81,22 +86,17 @@ export default {
   }
 };
 
-function outputText(result) {
-  return result?.output_text || result?.output?.flatMap(item => item.content || [])
-    .filter(part => part.type === 'output_text').map(part => part.text).join('') || '';
-}
-
 function readReply(raw) {
-  if (!/^(event|data):/m.test(raw)) return outputText(JSON.parse(raw));
+  if (!/^(event|data):/m.test(raw)) return JSON.parse(raw)?.choices?.[0]?.message?.content;
   let text = '';
   for (const line of raw.split(/\r?\n/)) {
     if (!line.startsWith('data:')) continue;
     const value = line.slice(5).trim();
     if (!value || value === '[DONE]') continue;
     const event = JSON.parse(value);
-    if (event.type === 'response.output_text.delta') text += event.delta;
-    if (event.type === 'response.completed') return outputText(event.response) || text;
-    if (event.type === 'response.failed' || event.type === 'error') return '';
+    if (event.error) return '';
+    const delta = event.choices?.[0]?.delta?.content;
+    if (typeof delta === 'string') text += delta;
   }
   return text;
 }

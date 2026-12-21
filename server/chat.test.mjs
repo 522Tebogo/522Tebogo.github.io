@@ -11,12 +11,12 @@ test('same-origin chat uses only server configuration', async t=>{
  });
  const messages=[{role:'user',content:'hello'},{role:'assistant',content:'hi'},{role:'user',content:'again'}];
  const upstream=t.mock.method(globalThis,'fetch',async (url,options)=>{
-  assert.equal(url,'https://relay.example/v1/responses');
+  assert.equal(url,'https://relay.example/v1/chat/completions');
   assert.equal(options.headers.Authorization,'Bearer mock-key');
   const data=JSON.parse(options.body);
   assert.equal(data.model,env.MODEL);
-  assert.deepEqual(data.input,messages);
-  return Response.json({output:[{type:'message',content:[{type:'output_text',text:'ok'}]}]});
+  assert.deepEqual(data.messages,messages);
+  return Response.json({choices:[{message:{content:'ok'}}]});
  });
  assert.equal((await route(request(messages,'https://other.example'),env)).status,403);
  assert.equal((await route(request(messages),{})).status,503);
@@ -33,7 +33,7 @@ test('same-origin chat uses only server configuration', async t=>{
  assert.equal((await route(request(messages),env)).status,429);
 });
 
-test('combine streamed Responses text and never switch models on 503', async t=>{
+test('combine streamed Chat Completions text and never switch models on 503', async t=>{
  const origin='https://blog.example';
  const env={API_KEY:'mock-key',MODEL:'primary'};
  const call=()=>route(new Request(origin+'/api/chat',{
@@ -45,11 +45,13 @@ test('combine streamed Responses text and never switch models on 503', async t=>
   const {model}=JSON.parse(options.body);
   models.push(model);
 
-  return new Response(['event: response.output_text.delta','data: {"type":"response.output_text.delta","delta":"你"}','','data: {"type":"response.output_text.delta","delta":"好"}','','data: [DONE]'].join('\n'));
+  return new Response(['data: {"choices":[{"delta":{"content":"你"}}]}','','data: {"choices":[{"delta":{"content":"好"}}]}','','data: [DONE]'].join('\n'));
  });
  assert.deepEqual(await (await call()).json(),{reply:'你好'});
  assert.deepEqual(models,['primary']);
  upstream.mock.mockImplementation(async()=>new Response(null,{status:503}));
  assert.equal((await call()).status,424);
  assert.equal(upstream.mock.callCount(),2);
+ upstream.mock.mockImplementation(async()=>Response.json({error:{code:'chat_completions_disabled'}},{status:400}));
+ assert.match((await (await call()).json()).error.message,/未启用 Chat Completions/);
 });

@@ -1,0 +1,228 @@
+/* Paper Lighthouse */
+html.in-film,html.in-film body{overflow:hidden!important;overscroll-behavior:none}
+.home #navbar[tabindex="-1"]:focus{outline:none}
+#prologue:not([open]),#prologue [hidden]{display:none!important}
+#prologue{
+  --ink:#102c39;--paper:#fff8e8;--flare:#e64a23;--edge:clamp(28px,5.15vw,112px);--safe:clamp(30px,5.4vh,72px);
+  --fly:cubic-bezier(.19,.75,.21,1);
+  margin:0;padding:0;inset:0;position:fixed;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  overflow:hidden;border:none;isolation:isolate;touch-action:pinch-zoom;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(#85b7ce,#ffebcc 65%,#5085a2);color:var(--ink);
+  font-family:'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:.07em;
+}
+#prologue::backdrop{background:transparent}
+#seascape,.air{position:absolute;inset:0;width:100%;height:100%}
+#seascape{cursor:grab}
+#seascape:active{cursor:grabbing!important}
+.air{pointer-events:none;background:radial-gradient(ellipse 48% 56% at 16% 46%,#fff6db96,#fff5dc21 70%,transparent),
+ linear-gradient(0deg,#06335475,transparent 19%,transparent 80%,#fffdf012)}
+.air:after{content:'';position:absolute;inset:0;opacity:.115;background:url('/img/flight/grain.png');mix-blend-mode:soft-light}
+#prologue button,.replay-coast{border:0;outline:none;color:inherit;background:none;display:inline-flex;align-items:center;justify-content:center;
+ font:inherit;letter-spacing:inherit;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#prologue.uses-keys :focus-visible,.replay-coast:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+#prologue svg{flex-shrink:0}
+.flight-header,.flight-foot{position:absolute;inset-inline:var(--edge);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#prologue :is(button,a){pointer-events:auto}
+.flight-header{top:max(var(--safe),env(safe-area-inset-top))}
+.flight-brand{display:flex;gap:13px;align-items:center;font:600 29px/1 Georgia,serif;letter-spacing:.07em}
+.flight-brand svg{width:40px;height:40px}
+.flight-tools{display:flex;align-items:center;gap:9px}
+.flight-tools button{width:42px;height:42px}
+.flight-tools svg{width:23px;height:23px}
+#prologue #skip{width:auto;gap:11px;margin-left:12px;font-weight:600;font-size:14px;letter-spacing:.12em}
+#skip:before{content:'';height:17px;width:1px;background:currentColor;opacity:.45;margin-right:22px}
+#skip svg{width:17px}
+#soundscape svg path{transform-box:fill-box;transform-origin:center}
+#soundscape[aria-pressed=false] svg path{transform:scaleY(.66)}
+#still:not(.stopped) .play,#still.stopped .pause{display:none}
+.flight-copy{position:absolute;left:10.4%;top:47%;width:36%;transform:translateY(-50%);pointer-events:none}
+.chapter-kicker{font:italic clamp(18px,1.7vw,35px)/1.1 Georgia,'Times New Roman',serif;
+ display:flex;align-items:center;gap:17px;letter-spacing:.028em}
+.chapter-kicker b{font-weight:400}
+.chapter-kicker span{position:relative;width:clamp(31px,3.55vw,76px);height:1px;background:var(--flare)}
+.chapter-kicker span:before{content:'';display:block;position:absolute;left:-1px;top:-2px;background:var(--flare);width:5px;height:5px;transform:rotate(45deg)}
+.chapter-title{display:flex;align-items:center;gap:.19em;font:600 clamp(53px,min(7.25vw,12.3vh),154px)/1.18 'STZhongsong','Songti SC','Noto Serif SC',SimSun,serif;
+ letter-spacing:.052em;margin:clamp(15px,2.9vh,40px) 0 0 -.033em}
+.seal{display:flex;align-items:center;align-self:flex-start;border-radius:3px;border:1px solid #be3919;letter-spacing:0;transform:rotate(5deg);margin-top:.62em;
+ background:#c94023;color:#fff1ca;font:400 .19em/1.12 'STKaiti',KaiTi,serif;padding:.22em .17em;box-shadow:inset 0 0 0 1px #ffebbc,0 0 0 .75px #d13719}
+#chapter-sub{margin:clamp(10px,2.2vh,26px) 0 0 .16em;font:500 clamp(17px,1.47vw,28px)/1.6 'STZhongsong','Songti SC',SimSun,serif;letter-spacing:.25em}
+#prologue #embark{
+  position:relative;overflow:hidden;isolation:isolate;gap:14px;height:clamp(52px,6.8vh,68px);
+  font-size:clamp(15px,1.08vw,22px);font-weight:600;letter-spacing:.16em;
+  margin:clamp(26px,5.2vh,67px) 0 0;padding:0 31px;color:var(--paper);background:#142e37;
+  border-radius:40px;box-shadow:0 9px 29px #0e35412b,inset 0 1px #ffffff49;
+}
+#embark svg{width:25px;height:25px;color:#ff9960}
+#embark:before{content:'';position:absolute;inset:0;transform-origin:left;transform:scaleX(var(--charge,0));z-index:-1;background:#df5020}
+#opening-hint{display:flex;align-items:center;gap:9px;margin:20px 0 0 3px;font-size:13px;letter-spacing:.105em;text-shadow:0 1px 7px #fff7de}
+#opening-hint svg{width:12px;height:19px}
+#opening-hint i{background:currentColor;width:3px;height:3px;border-radius:50%;margin-inline:3px}
+.finger-hint{display:none}
+.flight-foot{bottom:max(var(--safe),calc(env(safe-area-inset-bottom) + 16px));color:#fff9e3;text-shadow:0 1px 9px #071f38}
+.flight-steps{position:relative;display:flex;justify-content:space-between;align-items:center;width:clamp(330px,32vw,600px);text-align:center;margin-left:-26px}
+.flight-track{position:absolute;height:1px;top:11px;left:32px;right:32px;background:#fff6e16e}
+.flight-track:before{content:'';display:block;width:var(--flight,0%);height:100%;background:#fff9e3}
+#prologue [data-stop]{position:relative;display:flex;flex-direction:column;width:64px;gap:13px;font-size:13px;letter-spacing:.16em;
+ text-shadow:0 1px 5px #0a2e45,0 0 12px #10243970;font-weight:500;line-height:20px;padding-top:7px}
+[data-stop]:before{content:'';display:block;width:9px;height:9px;border-radius:50%;background:#fff8da;box-shadow:0 0 5px #11223c44}
+[data-stop][aria-current]:before{background:#ff7040;outline:1px solid #fff7d9;outline-offset:5px}
+.altimeter{font:italic 17px Georgia,serif;display:flex;align-items:baseline;gap:6px;text-shadow:0 0 9px #0e2335d9}
+.altimeter svg{width:44px;margin-right:5px}
+#altitude{font:400 22px/1.25 Georgia,serif;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#needle{stroke:#ff874e;transform-origin:26px 26px;transform:rotate(var(--turn,0deg))}
+#prologue[data-chapter="1"] .air{background:radial-gradient(ellipse 53% 71% at 14% 45%,#fff5deed,#fff6dc83 65%,transparent),linear-gradient(0deg,#1d365a92,transparent 21%)}
+#prologue:not([data-chapter="0"]) .seal{display:none}
+[data-chapter="1"] .chapter-title{font-size:clamp(24px,min(3.12vw,5.45vh),64px);line-height:1.39;overflow-wrap:anywhere;letter-spacing:.015em}
+[data-chapter="1"] .flight-copy{width:30%;left:8.6%}
+[data-chapter="1"] #flight-title{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+[data-chapter="1"] #chapter-sub{font:14px/1.6 'Courier New',monospace;letter-spacing:.04em}
+#bookshelf{display:flex;align-items:center;gap:12px;margin-top:21px;font:15px/1.5 Georgia,serif;letter-spacing:.04em}
+#prologue #bookshelf button{width:38px;height:38px;border:1px solid #14303c66;border-radius:50%;font:19px Arial}
+#read-volume{padding:6px 0;color:inherit;font:600 14px/1.5 'Microsoft YaHei',sans-serif;margin-left:6px;border-bottom:1px solid;white-space:nowrap}
+#prologue:is([data-chapter="2"],[data-chapter="3"]){color:var(--paper)}
+#prologue:is([data-chapter="2"],[data-chapter="3"]) .air{background:radial-gradient(ellipse 56% 64% at 18% 43%,#042346ad,#06254121 70%,transparent),linear-gradient(0deg,#03234fb8,transparent 21%,transparent 80%,#0d102c40)}
+#prologue[data-chapter="3"] .air{background:linear-gradient(0deg,#041333bd,transparent 27%),radial-gradient(ellipse 45% 60% at 16% 48%,#000a239e,transparent)}
+#prologue:is([data-chapter="2"],[data-chapter="3"]) :is(.chapter,#opening-hint){text-shadow:0 2px 17px #04113473}
+#prologue:is([data-chapter="2"],[data-chapter="3"]) #embark{background:#fff2d4;color:#112c40}
+#prologue:is([data-chapter="2"],[data-chapter="3"]) #embark svg{color:#e05121}
+.replay-coast{border-radius:50%;position:absolute;bottom:18px;right:70px;width:38px;height:38px;backdrop-filter:blur(14px);color:white;
+ border:1px solid #ffffffbe;background:#18345594;box-shadow:inset 0 1px 3px #fff8}
+.arriving #prologue,.arriving #prologue :is(button,a){pointer-events:none}
+@keyframes flight-in{from{opacity:0;transform:translateY(18px);filter:blur(4px)}}
+@keyframes equalize{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:no-preference){
+  #prologue:not(.settled) :is(.flight-header,.flight-foot,.chapter,#embark,#opening-hint){animation:flight-in 1.25s var(--fly) backwards}
+  #prologue .chapter{animation-delay:.18s}
+  #prologue #embark{animation-delay:.34s}
+  #prologue #opening-hint{animation-delay:.48s}
+  #prologue .air,#prologue{transition:color .38s}
+  #prologue button,#prologue button svg,[data-stop]:before{transition:transform .48s var(--fly),box-shadow .38s,background .4s}
+  #prologue button:hover svg{transform:scale(1.1)}
+  #prologue #embark:hover{transform:translateY(-3px);box-shadow:0 12px 31px #10233844}
+  #prologue #embark:hover svg{transform:translate(3px,-3px) rotate(7deg)}
+  [data-stop]:hover:before{transform:scale(1.35)}
+  #prologue button:active{transform:scale(.96)}
+  #prologue:not(.stopped) #soundscape[aria-pressed=true] svg path{animation:equalize .69s ease-in-out infinite alternate}
+  #soundscape svg path:nth-child(2n){animation-delay:-.38s!important}
+  #soundscape svg path:nth-child(3){animation-delay:-.81s!important}
+  .in-film:not(.arriving) :is(.caption h1,.caption p,.feed){animation:none}
+  .arriving :is(.caption h1,.caption p){animation-delay:.52s;animation-duration:.49s}
+}
+@media(max-aspect-ratio:11/10){
+  .flight-copy{left:6%;width:41%}
+  .chapter-title{font-size:8vw}
+  [data-chapter="1"] .flight-copy{left:5%;width:33%}
+  #bookshelf{gap:6px}
+}
+@media(pointer:coarse){
+  .mouse-hint{display:none}
+  .finger-hint{display:inline}
+}
+@media(max-aspect-ratio:22/25){
+  #prologue{--safe:3.7vh;--edge:6.3vw}
+  .flight-copy,[data-chapter="1"] .flight-copy{top:max(12.7vh,84px);transform:none;left:var(--edge);width:87vw}
+  .chapter-kicker{font-size:clamp(15px,3.8vw,22px);gap:12px}
+  .chapter-title{font-size:min(12.7vw,7.6vh);margin-top:1.16vh}
+  #chapter-sub{margin-top:.8vh;font-size:clamp(15px,3.7vw,22px)}
+  #prologue #embark{margin-top:2vh;padding-inline:19px;font-size:14px;height:45px;gap:10px}
+  #embark svg{width:21px}
+  .flight-header .flight-brand{font-size:22px;gap:9px}
+  .flight-brand svg{width:31px;height:31px}
+  .flight-tools{gap:0}
+  .flight-tools button{width:36px}
+  .flight-tools svg{width:19px}
+  #prologue #skip{font-size:12px;gap:6px;margin-left:6px}
+  #skip:before{margin-right:5px;height:13px}
+  .flight-steps{width:min(68%,390px);margin-left:-13px}
+  #prologue [data-stop]{font-size:12px;width:48px;gap:11px}
+  .flight-track{left:24px;right:24px}
+  .altimeter{font-size:12px;gap:3px}
+  #altitude{font-size:16px}
+  .altimeter svg{display:none}
+  #opening-hint{display:none}
+  [data-chapter="1"] .chapter-title{font-size:clamp(20px,min(5.9vw,3.25vh),36px);margin-top:.9vh}
+  [data-chapter="1"] #flight-title{-webkit-line-clamp:2}
+  [data-chapter="1"] #chapter-sub{display:none}
+  #bookshelf{gap:10px;margin-top:1vh;font-size:13px}
+  #prologue #bookshelf button{width:34px;height:34px}
+  #prologue[data-chapter="1"] .air{background:linear-gradient(#edddbe 0%,#fae9ceef 23%,#ffe8cbbb 35%,transparent 55%,transparent 75%,#071f38ae)}
+  #prologue:is([data-chapter="2"],[data-chapter="3"]) .air{background:linear-gradient(#041331b3,transparent 53%,transparent 73%,#061733d9)}
+}
+@media(max-height:670px){
+  #opening-hint{display:none}
+  #chapter-sub{font-size:15px;margin-top:8px}
+  #prologue #embark{height:41px;font-size:13px;margin-top:16px;padding:0 18px}
+  .chapter-title{margin-top:10px}
+  .flight-tools button{height:36px}
+}
+@media(max-height:610px) and (min-aspect-ratio:22/25){
+  #prologue{--safe:4vh}
+  .chapter-kicker{font-size:15px}
+  .flight-brand{font-size:21px}
+  .flight-brand svg{width:28px;height:28px}
+  .flight-copy{top:48%;left:7%}
+  .chapter-title{font-size:min(6.8vw,11vh)}
+  #prologue [data-stop]{gap:5px;font-size:11px}
+  .flight-steps{width:262px}
+  #prologue[data-chapter="1"] .chapter-title{font-size:min(3vw,5vh)}
+  [data-chapter="1"] #chapter-sub{display:none}
+  #bookshelf{margin-top:6px;font-size:12px}
+  #prologue #bookshelf button{width:28px;height:28px}
+}
+@media(max-width:650px){
+ .replay-coast{right:58px;bottom:10px}
+}
+@media(max-width:360px) or (max-height:650px) and (max-aspect-ratio:22/25){
+ .flight-brand{gap:4px!important;font-size:19px!important}
+ .flight-tools button{width:31px}
+ .flight-copy,[data-chapter="1"] .flight-copy{top:max(11vh,63px)}
+ .flight-copy #chapter-sub{display:none}
+ .flight-steps{width:78%}
+ #prologue #skip{letter-spacing:0}
+}
+
+/* Keep the controls legible when the close-up fills the frame. */
+#prologue[data-chapter="1"] .flight-tools{
+ background:linear-gradient(112deg,#fff9e2bc,#ffe8caa1);backdrop-filter:blur(13px);
+ border:1px solid #fff8deaa;padding:0 18px 0 5px;border-radius:40px;
+}
+#prologue[data-chapter="1"] .flight-foot{color:#122e3f;text-shadow:0 1px 8px #fff6dc}
+#prologue[data-chapter="1"] .flight-track{background:#102b424d}
+#prologue[data-chapter="1"] .flight-track:before,
+#prologue[data-chapter="1"] [data-stop]:not([aria-current]):before{background:#142c3c}
+#prologue[data-chapter="1"] [data-stop]{text-shadow:0 1px 6px #fff6dc}
+#prologue[data-chapter="1"] .altimeter{color:#fff7de}
+#prologue[data-chapter="1"] [aria-current]:before{outline-color:#142c3c}
+#prologue[data-chapter="0"] .air{background:radial-gradient(ellipse 47% 59% at 17% 54%,#fff8dfba,#fff3d92e 73%,transparent),linear-gradient(0deg,#06335480,transparent 20%)}
+#prologue[data-chapter="0"] #opening-hint{text-shadow:0 0 4px #fff4df,0 0 8px #fff4df}
+#prologue[data-chapter="2"] #opening-hint{color:#102c39;text-shadow:0 0 4px #fff9ee,0 0 9px #fff9ef}
+#prologue[data-chapter="2"] #embark:before{background:#ffb166}
+@media(min-aspect-ratio:22/25) and (max-width:1000px){
+ .altimeter{font-size:14px}
+ #altitude{font-size:17px}
+ .altimeter svg{width:30px}
+}
+@media(max-aspect-ratio:22/25){
+ #prologue[data-chapter="1"] .flight-tools{padding:0;background:none;border:none;backdrop-filter:none}
+ #prologue[data-chapter="1"] .flight-foot{color:#fff7e5}
+ #prologue[data-chapter="1"] [data-stop]{text-shadow:0 1px 8px #112236}
+ #prologue[data-chapter="1"] [data-stop]:not([aria-current]):before,
+ #prologue[data-chapter="1"] .flight-track:before{background:#fffaea}
+ #prologue[data-chapter="1"] .flight-track{background:#fff7dc88}
+ #prologue[data-chapter="1"] [aria-current]:before{outline-color:#fffaea}
+ #prologue[data-chapter="0"] .air{background:linear-gradient(0deg,#082944a1,transparent 18%,transparent 68%,#fff8dc50)}
+}
+@media(max-aspect-ratio:22/25) and (min-height:706px){
+ #prologue[data-chapter="0"] #opening-hint{display:flex;position:absolute;bottom:9px;left:169px;width:98px;margin:0;font-size:11px;line-height:1.6;flex-wrap:wrap;gap:0;opacity:.85}
+ #opening-hint .mouse-hint,#opening-hint i{display:none}
+ #opening-hint .finger-hint{display:block}
+}
+@media(max-height:420px) and (max-width:720px){
+ #prologue .flight-tools{gap:1px}
+ .flight-tools button{width:32px}
+ #prologue #skip{margin-left:4px;gap:4px;font-size:12px}
+ #skip:before{margin-right:5px}
+ .flight-copy{width:40%}
+ .chapter-kicker{font-size:13px;gap:8px}
+ .flight-tools svg{width:18px}
+}

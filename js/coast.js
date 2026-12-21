@@ -197,11 +197,12 @@ function refresh(){
  pause.classList.toggle('paused',paused);
  if(reduced.matches || paused)night=Number(isNight());
  draw(elapsed);
- if(!paused && visible && !document.hidden && !reduced.matches)frame=requestAnimationFrame(tick);
+ if(!root.classList.contains("in-film") && !paused && visible && !document.hidden && !reduced.matches)frame=requestAnimationFrame(tick);
 }
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;refresh()}).observe(canvas);
 new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['data-user-color-scheme']});
 document.addEventListener('visibilitychange',refresh);
+document.addEventListener('prologuechange',refresh);
 reduced.addEventListener('change',refresh);
 refresh();
 })();
